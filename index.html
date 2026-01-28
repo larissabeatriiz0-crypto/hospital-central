@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Central</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f4c81, #1e90ff);
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            color: #0f4c81;
+            font-size: 36px;
+        }
+
+        header span {
+            font-size: 18px;
+            color: #1e90ff;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            color: #0f4c81;
+            border-left: 5px solid #1e90ff;
+            padding-left: 10px;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #1e90ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0f4c81;
+        }
+
+        .comprovante {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            background: #f2f9ff;
+            border: 2px dashed #1e90ff;
+            font-size: 15px;
+        }
+
+        .linha {
+            margin-bottom: 12px;
+        }
+
+        .linha strong {
+            color: #0f4c81;
+        }
+
+        footer {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏥 Hospital Central ⚕️</h1>
+    <span>Departamento Médico</span>
+</header>
+
+<div class="container">
+    <div class="section-title">🧾 Dados da Compra</div>
+
+    <label>Passaporte</label>
+    <input type="text" id="compradorId" placeholder="Ex: 45872">
+
+    <label>Produto Médico</label>
+    <select id="produto">
+        <option value="10000">Kit Med — 10.000</option>
+        <option value="20000">Bandagem — 20.000</option>
+        <option value="100000">Elixir — 100.000</option>
+    </select>
+
+    <label>Quantidade</label>
+    <input type="number" id="quantidade" min="1" value="1">
+
+    <button onclick="gerarComprovante()">Confirmar Compra</button>
+
+    <div class="comprovante" id="comprovante" style="display:none;"></div>
+</div>
+
+<footer>
+    Sistema Interno • Hospital Central
+</footer>
+
+<script>
+    function gerarComprovante() {
+        const passaporte = document.getElementById("compradorId").value;
+        const produtoSelect = document.getElementById("produto");
+        const produtoNome = produtoSelect.options[produtoSelect.selectedIndex].text;
+        const preco = Number(produtoSelect.value);
+        const quantidade = Number(document.getElementById("quantidade").value);
+        const total = preco * quantidade;
+        const data = new Date().toLocaleDateString("pt-BR");
+
+        if (!passaporte) {
+            alert("Informe o passaporte.");
+            return;
+        }
+
+        document.getElementById("comprovante").style.display = "block";
+        document.getElementById("comprovante").innerHTML = `
+            <div class="linha"><strong>Passaporte:</strong> ${passaporte}</div>
+            <div class="linha"><strong>Produto:</strong> ${produtoNome}</div>
+            <div class="linha"><strong>Quantidade:</strong> ${quantidade}</div>
+            <div class="linha"><strong>Data:</strong> ${data}</div>
+            <div class="linha"><strong>Valor:</strong> ${total.toLocaleString("pt-BR")}</div>
+        `;
+    }
+</script>
+
+</body>
+</html>
